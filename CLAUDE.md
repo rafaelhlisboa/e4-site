@@ -1,0 +1,39 @@
+# Site da e4 auditoria médica
+
+Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Lisbôa, médico auditor (CRM-SP 268522), que não é programador: faça todo o trabalho técnico e explique o resultado em português, sem pedir que ele edite código.
+
+## Como o site é publicado
+
+- Tudo o que vai ao ar está em `public_html/`. Nada fora dessa pasta é publicado.
+- O servidor (HostGator, plano M, cPanel, servidor br422) tem uma cópia deste repositório em `~/repositories/e4-site`. Um cron do cPanel roda `scripts/deploy.sh` a cada 15 minutos: puxa a branch `main` e espelha `public_html/` em `~/public_html`.
+- Portanto: commit e push na `main` = site atualizado em até 15 minutos. Não há etapa de build.
+- O espelhamento apaga do servidor o que não estiver no repositório (exceto `.well-known`, usada pelo certificado SSL). Qualquer arquivo que precise ficar no ar tem de estar aqui.
+- Antes de cada push, confira se o HTML continua válido e se nenhum link aponta para arquivo inexistente.
+
+## Regras técnicas
+
+- HTML, CSS e JavaScript puros, sem frameworks, sem bibliotecas externas e sem recursos de terceiros (fontes, scripts, analytics). As fontes são servidas de `public_html/assets/fonts/`. Isso sustenta a política de privacidade, que diz que o site não usa cookies nem terceiros, e a política de segurança (CSP) do `.htaccess`, que bloqueia qualquer coisa de fora.
+- Sem estilo nem script embutido no HTML (`style=""`, `<script>` com código): a CSP bloqueia. O único `<script>` inline permitido é o JSON-LD.
+- O servidor guarda CSS e JS em cache por 7 dias. Ao mudar `site.css` ou `site.js`, atualize o `?v=AAAAMMDD` nos links de todas as páginas HTML.
+- `.htaccess`: o primeiro bloco ("cPanel-generated handler", PHP 8.4) é do cPanel e não deve ser alterado. O HTTPS e o HSTS já estão ativos.
+- `contato.php` recebe o formulário e envia por e-mail para `DESTINO`, com remetente `contato@e4auditoriamedica.com.br` (caixa no Titan). O SPF do domínio já autoriza o servidor. Não guarde senhas nem chaves no repositório.
+- Acessibilidade e layout: foco visível, navegação por teclado, rótulos em todos os campos, contraste da marca, página legível de 360 px até desktop.
+
+## Marca e4 (versão 1.0, de 25/11/2026)
+
+- Cores: preto, branco e cinzas (`--e4-preto`, `--e4-cinza-texto` #404040, `--e4-cinza-apoio` #767676, `--e4-cinza-linha` #D9D9D9, `--e4-cinza-fundo` #F2F2F2). A única cor é a hematoxilina clara (#E5E5FF), usada como fundo da seção de formação, porque o ensino é a linha colorida da marca. Não introduza outras cores sem o Rafael pedir.
+- Tipografia: Source Serif 4 para ler, Source Sans 3 para rótulos e interface; pesos 400 e 600; nenhuma outra família.
+- A assinatura da marca (`e4-assinatura-descritor-preto.svg`) fica no cabeçalho com 64 px de altura, sem cor, sombra ou efeito. Os dois selos ficam juntos no rodapé.
+- Não desenhe nem altere os logotipos: use os arquivos de `assets/img/`.
+
+## Texto
+
+- Português do Brasil, frases diretas, sem jargão de marketing, sem travessões, sem rótulos em caixa alta acima dos títulos, sem numeração 01/02/03 onde não há sequência.
+- Publicidade médica (Resolução CFM 2.336/2023): o nome do responsável técnico com CRM e os RQEs aparecem no site; não prometa resultado, não use superlativos nem depoimentos de clientes.
+- Nunca prometa resultado medido por volume de glosa.
+- Não cite norma sem a referência completa em Vancouver e sem ter conferido a fonte.
+
+## Pendências e decisões já tomadas
+
+- O exemplo de caso clínico foi retirado a pedido do Rafael; não recoloque sem pedido.
+- O tabuleiro da marca foi testado e retirado da abertura a pedido dele.
