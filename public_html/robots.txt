@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /obrigado.html
+Disallow: /erro-envio.html
+
+Sitemap: https://e4auditoriamedica.com.br/sitemap.xml

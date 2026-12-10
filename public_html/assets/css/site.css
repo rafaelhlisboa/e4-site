@@ -1,0 +1,305 @@
+/* e4 auditoria médica — folha de estilo do site
+   Marca v1.0 (25/11/2026): preto, branco e cinzas; Source Serif 4 para ler, Source Sans 3 para rótulo e interface. */
+
+/* ---------- Fontes (hospedadas no próprio site; nenhuma chamada a terceiros) ---------- */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Tokens (nomes do pacote da marca, 03-cores/e4-paleta.css) ---------- */
+:root {
+  --e4-preto: #000000;
+  --e4-cinza-texto: #404040;
+  --e4-cinza-apoio: #767676;
+  --e4-cinza-linha: #D9D9D9;
+  --e4-cinza-fundo: #F2F2F2;
+  --e4-branco: #FFFFFF;
+  /* Ensino em cores: hematoxilina clara como fundo, texto preto */
+  --e4-hematoxilina-clara: #E5E5FF;
+  --e4-hematoxilina-plena: #5341B1;
+
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", Arial, sans-serif;
+
+  --medida: 68ch;
+  --largura: 72rem;
+  --margem: clamp(1.25rem, 4vw, 2.5rem);
+  --secao: clamp(4rem, 9vw, 7rem);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+
+body {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16 a 18 px */
+  line-height: 1.5;
+  color: var(--e4-preto);
+  background: var(--e4-branco);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--e4-preto); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--e4-branco); }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.375rem); line-height: 1.1; letter-spacing: -0.01em; } /* 36 a 54 px */
+h2 { font-size: clamp(1.5rem, 1.35rem + 0.6vw, 1.75rem); line-height: 1.2; }                            /* 24 a 28 px */
+h3 { font-size: 1.125rem; line-height: 1.3; }
+p { margin: 0 0 1em; max-width: var(--medida); text-wrap: pretty; }
+em { font-style: italic; }
+
+.visualmente-oculto {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.pular {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: var(--e4-preto); color: var(--e4-branco);
+  font-family: var(--sans); font-weight: 600; padding: 0.75rem 1rem; text-decoration: none;
+}
+.pular:focus { top: 1rem; }
+
+.conteiner { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--margem); }
+
+/* Rótulo: Sans 600, 12 a 14 px */
+.rotulo {
+  font-family: var(--sans); font-weight: 600; font-size: 0.875rem; line-height: 1.35;
+  color: var(--e4-cinza-texto); margin: 0 0 1rem;
+}
+.escuro .rotulo { color: var(--e4-branco); }
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--e4-cinza-linha);
+}
+@supports (backdrop-filter: blur(8px)) { .topo { background: rgba(255,255,255,0.88); backdrop-filter: blur(8px); } }
+.topo .conteiner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5.5rem; }
+/* Assinatura com descritor: 64 px de altura (mínimo da marca), respiro de uma casa = 8 px */
+.marca { display: block; padding: 8px; margin-left: -8px; }
+.marca img { height: 64px; width: auto; }
+.nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); font-family: var(--sans); font-size: 0.9375rem; }
+.nav a { text-decoration: none; color: var(--e4-cinza-texto); }
+.nav a:hover { color: var(--e4-preto); text-decoration: underline; }
+@media (max-width: 52rem) { .nav .opcional { display: none; } }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--sans); font-weight: 600; font-size: 1rem; line-height: 1.2;
+  padding: 0.875rem 1.375rem; min-height: 3rem;
+  border: 2px solid var(--e4-preto); background: var(--e4-preto); color: var(--e4-branco);
+  text-decoration: none; cursor: pointer; border-radius: 0;
+  transition: background-color .15s ease, color .15s ease;
+}
+.botao:hover { background: var(--e4-branco); color: var(--e4-preto); text-decoration: none; }
+.botao--vazado { background: transparent; color: var(--e4-preto); }
+.botao--vazado:hover { background: var(--e4-preto); color: var(--e4-branco); }
+.nav .botao { padding: 0.625rem 1rem; min-height: 2.75rem; font-size: 0.9375rem; color: var(--e4-branco); }
+.nav .botao:hover { color: var(--e4-preto); }
+
+/* ---------- Abertura ---------- */
+.abertura { padding-block: clamp(4rem, 10vw, 8rem) var(--secao); }
+.abertura h1 { max-width: 18ch; margin-bottom: 1.5rem; }
+.abertura .lide { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); color: var(--e4-cinza-texto); max-width: 58ch; margin-bottom: 2.25rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* ---------- Seções ---------- */
+.secao { padding-block: var(--secao); border-top: 1px solid var(--e4-cinza-linha); }
+.secao--fundo { background: var(--e4-cinza-fundo); border-top: 0; }
+.escuro { background: var(--e4-preto); color: var(--e4-branco); border-top: 0; }
+.cabeca { max-width: 46rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.cabeca h2 { margin-bottom: 1rem; }
+.cabeca p { color: var(--e4-cinza-texto); }
+.escuro .cabeca p { color: var(--e4-branco); }
+
+/* Grade de serviços: oito colunas da marca, reduzidas por largura */
+.grade { display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  border-top: 2px solid var(--e4-preto); }
+.servico { padding: 1.75rem 1.75rem 2rem 0; border-bottom: 1px solid var(--e4-cinza-linha); }
+@media (min-width: 40rem) { .servico { padding-right: 2.5rem; } }
+.servico h3 { display: flex; gap: 0.75rem; align-items: baseline; margin-bottom: 0.75rem; }
+.servico .num { font-family: var(--sans); font-weight: 600; font-size: 0.875rem; color: var(--e4-cinza-texto); min-width: 1.5rem; }
+.servico p { font-size: 1rem; color: var(--e4-cinza-texto); margin: 0; }
+.servico ul { margin: 0.75rem 0 0; padding: 0; list-style: none; font-family: var(--sans); font-size: 0.9375rem; color: var(--e4-cinza-texto); }
+.servico li { padding-left: 1rem; position: relative; margin-bottom: 0.25rem; }
+.servico li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; background: var(--e4-preto); }
+
+/* ---------- Método: estados por forma ---------- */
+.estados { display: grid; gap: 1px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  background: #333; border: 1px solid #333; margin-top: 1rem; }
+.estado { background: var(--e4-preto); padding: 1.75rem; }
+.estado h3 { display: flex; align-items: center; gap: 0.875rem; margin-bottom: 0.75rem; }
+.estado p { font-size: 1rem; margin: 0; }
+/* Quadrado de estado: lado 22 px, contorno 2 px (≈ 1/11), hachura a 45° com passo de 1/4 do lado */
+.quadrado { flex: none; width: 22px; height: 22px; border: 2px solid currentColor; }
+.quadrado--cheio { background: currentColor; }
+.quadrado--hachurado {
+  background-image: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 5.5px);
+}
+.quadrado--aberto { background: transparent; }
+.nota-metodo { margin-top: 2rem; font-size: 1rem; }
+
+/* ---------- Público e etapas ---------- */
+.lista-duas { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.publico { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--e4-preto); }
+.publico li { padding: 1rem 0; border-bottom: 1px solid var(--e4-cinza-linha); }
+.publico strong { font-weight: 600; display: block; }
+.publico span { font-size: 1rem; color: var(--e4-cinza-texto); }
+.etapas { margin: 0; padding: 0; list-style: none; counter-reset: etapa; border-top: 2px solid var(--e4-preto); }
+.etapas li { counter-increment: etapa; display: grid; grid-template-columns: 2.5rem 1fr; gap: 0.5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--e4-cinza-linha); }
+.etapas li::before {
+  content: counter(etapa); grid-row: span 2;
+  font-family: var(--sans); font-weight: 600; font-size: 0.875rem;
+  width: 2rem; height: 2rem; display: grid; place-items: center;
+  background: var(--e4-preto); color: var(--e4-branco);
+}
+.etapas strong { font-weight: 600; }
+.etapas span { font-size: 1rem; color: var(--e4-cinza-texto); }
+
+/* ---------- Responsável técnico ---------- */
+.responsavel { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.ficha { margin: 0; font-family: var(--sans); font-size: 0.9375rem; border-top: 2px solid var(--e4-preto); }
+.ficha div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--e4-cinza-linha); }
+.ficha dt { font-weight: 600; }
+.ficha dd { margin: 0; color: var(--e4-cinza-texto); }
+@media (max-width: 30rem) { .ficha div { grid-template-columns: 1fr; gap: 0.125rem; } }
+
+/* ---------- Contato ---------- */
+.contato { display: grid; gap: clamp(2.5rem, 6vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; }
+.canais { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--e4-preto); font-family: var(--sans); }
+.canais li { padding: 1rem 0; border-bottom: 1px solid var(--e4-cinza-linha); }
+.canais .rotulo { margin: 0 0 0.25rem; font-size: 0.8125rem; }
+.canais a { font-size: 1.125rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.canais a:hover { text-decoration: underline; }
+
+.formulario { display: grid; gap: 1.125rem; font-family: var(--sans); }
+.campo { display: grid; gap: 0.375rem; }
+.campo label { font-weight: 600; font-size: 0.9375rem; }
+.campo .dica { font-size: 0.8125rem; color: var(--e4-cinza-apoio); }
+.campo input, .campo select, .campo textarea {
+  font: inherit; font-size: 1rem; color: var(--e4-preto); background: var(--e4-branco);
+  border: 1px solid var(--e4-cinza-apoio); border-radius: 0; padding: 0.75rem 0.875rem; width: 100%;
+}
+.campo textarea { min-height: 9rem; resize: vertical; }
+.campo input:focus, .campo select:focus, .campo textarea:focus { outline: 3px solid var(--e4-preto); outline-offset: 0; border-color: var(--e4-preto); }
+.campo [aria-invalid="true"] { border: 2px solid var(--e4-preto); }
+.erro-campo { font-size: 0.875rem; font-weight: 600; }
+.erro-campo:not(:empty)::before { content: "✕ "; }
+.duas { display: grid; gap: 1.125rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+.aceite { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; align-items: start; font-size: 0.9375rem; color: var(--e4-cinza-texto); }
+.aceite input { width: 1.25rem; height: 1.25rem; margin: 0.125rem 0 0; accent-color: var(--e4-preto); }
+.pote { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.status { font-size: 1rem; padding: 1rem 1.125rem; border: 2px solid var(--e4-preto); display: flex; gap: 0.75rem; align-items: flex-start; }
+.status[hidden] { display: none; }
+.status .quadrado { margin-top: 0.125rem; }
+.botao[aria-busy="true"] { opacity: 0.7; cursor: progress; }
+
+/* ---------- Rodapé ---------- */
+.rodape { border-top: 2px solid var(--e4-preto); padding-block: 3rem 2.5rem; font-family: var(--sans); font-size: 0.875rem; color: var(--e4-cinza-texto); }
+.rodape .conteiner { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
+.rodape p { margin: 0 0 0.375rem; }
+.rodape strong { color: var(--e4-preto); font-weight: 600; }
+/* Os dois selos, juntos: peça da casa inteira. 32 px (acima de 24 px, distinguem-se os lados); respiro de uma casa = 4 px */
+.selos { display: flex; gap: 12px; }
+.selos img { width: 32px; height: 32px; margin: 4px; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+/* ---------- Páginas internas ---------- */
+.texto { padding-block: clamp(3rem, 8vw, 5rem) var(--secao); }
+.texto h1 { font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem); margin-bottom: 1rem; }
+.texto h2 { font-size: 1.375rem; margin: 2.5rem 0 0.75rem; }
+.texto ul { max-width: var(--medida); padding-left: 1.25rem; }
+.texto li { margin-bottom: 0.375rem; }
+.texto .atualizado { font-family: var(--sans); font-size: 0.875rem; color: var(--e4-cinza-apoio); }
+
+@media print {
+  .topo, .acoes, .formulario, .pular { display: none !important; }
+  .escuro { background: none; color: #000; }
+  .secao { padding-block: 1.5rem; }
+}
+.rodape .copia { margin-top: 0.75rem; }
+.responsavel h2, .contato h2 { margin-bottom: 1rem; }
+
+/* Linha de ensino: fundo em hematoxilina clara (texto preto, como pede a casa clara) */
+.secao--ensino { background: var(--e4-hematoxilina-clara); border-top: 0; }
+.secao--ensino .cabeca p, .secao--ensino .servico p, .secao--ensino .rotulo, .secao--ensino .num { color: var(--e4-preto); }
+.secao--ensino .servico { border-bottom-color: rgba(0,0,0,0.18); }
+.grade--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+
+/* ---------- v1.2: estrutura editorial, sem rótulos de seção ---------- */
+.abertura { padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 6rem); }
+.abertura__grade { display: grid; gap: clamp(2.5rem, 6vw, 5rem); grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 60rem) { .abertura__grade { grid-template-columns: minmax(0, 1fr); } }
+.abertura h1 { max-width: 20ch; }
+.abertura .lide { margin-bottom: 1.25rem; }
+.abertura .acoes { margin-top: 2rem; }
+
+/* A folha: trecho de uma peça, o único objeto desenhado da página */
+.folha {
+  margin: 0; background: var(--e4-branco); border: 1px solid var(--e4-preto);
+  box-shadow: 10px 10px 0 var(--e4-cinza-fundo);
+  padding: clamp(1.25rem, 3vw, 2rem); font-size: 1rem;
+}
+@media (min-width: 60rem) { .folha { margin-top: 0.75rem; } }
+.folha__cabeca { font-family: var(--sans); font-weight: 600; font-size: 0.9375rem; margin: 0 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--e4-cinza-linha); max-width: none; }
+.folha__itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.folha__itens li { display: grid; grid-template-columns: 22px 1fr; gap: 0.875rem; align-items: start; line-height: 1.45; }
+.folha__itens .quadrado { margin-top: 0.15rem; }
+.folha__itens b { font-weight: 600; }
+.folha figcaption { margin-top: 1.5rem; font-family: var(--sans); font-size: 0.875rem; line-height: 1.4; color: var(--e4-cinza-texto); }
+
+/* Seções em duas colunas: título e resumo à esquerda, conteúdo à direita */
+.secao { border-top: 0; }
+.colunas { display: grid; gap: clamp(1.5rem, 5vw, 5rem); grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; }
+@media (max-width: 52rem) { .colunas { grid-template-columns: minmax(0, 1fr); } }
+.colunas > div:first-child h2 { margin-bottom: 0.875rem; }
+.colunas > div:first-child p { color: var(--e4-cinza-texto); font-size: 1rem; }
+.secao--ensino .colunas > div:first-child p { color: var(--e4-preto); }
+.cargo { font-family: var(--sans); font-size: 0.9375rem; }
+
+.ofertas { margin: 0; display: grid; gap: 1.75rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.ofertas dt { font-weight: 600; font-size: 1.0625rem; margin-bottom: 0.375rem; }
+.ofertas dd { margin: 0; font-size: 1rem; color: var(--e4-cinza-texto); }
+.secao--ensino .ofertas dd { color: var(--e4-preto); }
+
+.etapas { border-top: 0; }
+.etapas li { border-bottom: 0; padding: 0.625rem 0; }
+.responsavel-texto p:last-of-type { margin-bottom: 1.5rem; }
+#responsavel .ficha { margin-top: 1.5rem; max-width: 34rem; }
+.contato h2 { margin-bottom: 0.75rem; }
+
+/* ---------- v1.4: nota de exemplo com contexto ---------- */
+.folha__caso { font-size: 0.9375rem; color: var(--e4-cinza-texto); margin: 0 0 1.25rem; max-width: none; }
+.folha__proposta { margin: 1.25rem 0 0; padding-top: 0.875rem; border-top: 1px solid var(--e4-cinza-linha); font-size: 0.9375rem; max-width: none; }
+.folha__proposta b { font-weight: 600; }
+@media (min-width: 52rem) { #exemplo .colunas { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
+.abertura h1 { max-width: 22ch; }
+.abertura .lide { max-width: 62ch; }
+.abertura { padding-bottom: clamp(2rem, 5vw, 3.5rem); } #exemplo { padding-top: clamp(2rem, 5vw, 3.5rem); }
