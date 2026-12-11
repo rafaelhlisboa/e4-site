@@ -7,6 +7,13 @@
  *   DESTINO   e-mail que recebe as mensagens
  *   REMETENTE e-mail do próprio domínio (crie-o no painel da hospedagem);
  *             remetente de outro domínio costuma cair no spam ou ser recusado.
+ *
+ * Envio: se existir o arquivo SMTP_CONFIG (fora de public_html, nunca no
+ * repositório), a mensagem sai autenticada pela conta do Titan (SMTP com SSL).
+ * Sem esse arquivo, usa mail() do servidor, que o Titan pode descartar.
+ * O arquivo deve conter:
+ *   <?php return ['host' => 'smtp.titan.email', 'porta' => 465,
+ *                 'usuario' => 'contato@e4auditoriamedica.com.br', 'senha' => '...'];
  */
 declare(strict_types=1);
 
@@ -15,6 +22,8 @@ const REMETENTE = 'contato@e4auditoriamedica.com.br';
 const SITE      = 'e4auditoriamedica.com.br';
 const INTERVALO_MINIMO = 3;   // segundos entre abrir a página e enviar (robôs enviam na hora)
 const LIMITE_POR_HORA  = 5;   // envios por endereço IP por hora
+define('SMTP_CONFIG', dirname(__DIR__) . '/e4-smtp.php');
+define('LOG_ERROS',   dirname(__DIR__) . '/e4-contato-erros.log');
 
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
@@ -109,7 +118,62 @@ $cabecalhos = [
     'X-Mailer: e4-site',
 ];
 
-$enviado = @mail(DESTINO, $titulo, $corpo, implode("\r\n", $cabecalhos), '-f' . REMETENTE);
+// Registra só o erro técnico, nunca o conteúdo da mensagem.
+function registrarErro(string $msg): void {
+    @file_put_contents(LOG_ERROS, date('d/m/Y H:i:s') . ' ' . $msg . "\n", FILE_APPEND | LOCK_EX);
+}
+
+// Envio autenticado por SMTP (SSL implícito, AUTH LOGIN), sem bibliotecas externas.
+function enviarSmtp(array $cfg, string $para, string $titulo, string $corpo, array $cabecalhos): bool {
+    $host  = (string)($cfg['host'] ?? 'smtp.titan.email');
+    $porta = (int)($cfg['porta'] ?? 465);
+    $usuario = (string)($cfg['usuario'] ?? '');
+    $senha   = (string)($cfg['senha'] ?? '');
+    if ($usuario === '' || $senha === '') { registrarErro('SMTP: usuário ou senha vazios no arquivo de configuração'); return false; }
+
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $s = @stream_socket_client("ssl://$host:$porta", $errno, $errstr, 20, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$s) { registrarErro("SMTP: sem conexão com $host:$porta ($errno $errstr)"); return false; }
+    stream_set_timeout($s, 20);
+
+    $ler = function () use ($s): string {
+        $resp = '';
+        while (($l = fgets($s, 1024)) !== false) { $resp .= $l; if (strlen($l) < 4 || $l[3] === ' ') break; }
+        return $resp;
+    };
+    $cmd = function (?string $linha, array $esperado, string $etapa) use ($s, $ler): bool {
+        if ($linha !== null) fwrite($s, $linha . "\r\n");
+        $r = $ler();
+        if (!in_array((int)substr($r, 0, 3), $esperado, true)) { registrarErro("SMTP $etapa: " . trim($r)); return false; }
+        return true;
+    };
+
+    $ok = $cmd(null, [220], 'saudação')
+       && $cmd('EHLO ' . SITE, [250], 'EHLO')
+       && $cmd('AUTH LOGIN', [334], 'AUTH')
+       && $cmd(base64_encode($usuario), [334], 'usuário')
+       && $cmd(base64_encode($senha), [235], 'senha')
+       && $cmd('MAIL FROM:<' . REMETENTE . '>', [250], 'MAIL FROM')
+       && $cmd('RCPT TO:<' . $para . '>', [250, 251], 'RCPT TO');
+    if ($ok) {
+        $dados = "To: <$para>\r\nSubject: $titulo\r\nDate: " . date('r') . "\r\n"
+               . 'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . SITE . ">\r\n"
+               . implode("\r\n", $cabecalhos) . "\r\n\r\n"
+               . preg_replace('/^\./m', '..', str_replace("\n", "\r\n", $corpo));
+        $ok = $cmd('DATA', [354], 'DATA') && $cmd($dados . "\r\n.", [250], 'fim da mensagem');
+    }
+    fwrite($s, "QUIT\r\n");
+    fclose($s);
+    return $ok;
+}
+
+if (is_file(SMTP_CONFIG)) {
+    $cfg = include SMTP_CONFIG;
+    $enviado = is_array($cfg) && enviarSmtp($cfg, DESTINO, $titulo, $corpo, $cabecalhos);
+} else {
+    $enviado = @mail(DESTINO, $titulo, $corpo, implode("\r\n", $cabecalhos), '-f' . REMETENTE);
+    if (!$enviado) registrarErro('mail() recusou o envio');
+}
 
 if (!$enviado) {
     responder(false, 'Não foi possível enviar agora. Escreva para ' . DESTINO . ' ou chame no WhatsApp (11) 99811-8803.', 500);
