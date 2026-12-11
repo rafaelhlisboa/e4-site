@@ -10,7 +10,7 @@
  */
 declare(strict_types=1);
 
-const DESTINO   = 'rafael.h.lisboa@gmail.com';
+const DESTINO   = 'contato@e4auditoriamedica.com.br';
 const REMETENTE = 'contato@e4auditoriamedica.com.br';
 const SITE      = 'e4auditoriamedica.com.br';
 const INTERVALO_MINIMO = 3;   // segundos entre abrir a página e enviar (robôs enviam na hora)
