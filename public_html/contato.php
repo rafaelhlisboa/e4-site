@@ -79,8 +79,8 @@ $assunto     = linha(campo('assunto', 80));
 $mensagem    = campo('mensagem', 4000);
 $aceite      = ($_POST['aceite'] ?? '') === '1';
 
-$assuntosValidos = ['Formação e calibração de equipe', 'IA na auditoria', 'Auditoria de contas',
-    'Pertinência de internação e diárias', 'Parecer técnico', 'Segurança do paciente', 'Outro'];
+$assuntosValidos = ['Formação e calibração de equipe', 'IA na auditoria', 'Autorização e regulação', 'Auditoria concorrente', 'Auditoria de contas',
+    'Pertinência de internação e prorrogação', 'Parecer técnico', 'Segurança do paciente', 'Outro'];
 if (!in_array($assunto, $assuntosValidos, true)) $assunto = 'Outro';
 
 if (mb_strlen($nome) < 2)                           responder(false, 'Informe o seu nome.', 422);

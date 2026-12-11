@@ -78,11 +78,11 @@
           if (t) t.value = String(Math.floor(Date.now() / 1000));
           mostrar('ok', 'Mensagem enviada. Respondo em até dois dias úteis.');
         } else {
-          mostrar('erro', (res && res.erro) || 'Não foi possível enviar agora. Escreva para rafael.h.lisboa@gmail.com ou chame no WhatsApp (11) 99811-8803.');
+          mostrar('erro', (res && res.erro) || 'Não foi possível enviar agora. Escreva para contato@e4auditoriamedica.com.br ou chame no WhatsApp (11) 99811-8803.');
         }
       })
       .catch(function () {
-        mostrar('erro', 'Sem conexão com o servidor. Escreva para rafael.h.lisboa@gmail.com ou chame no WhatsApp (11) 99811-8803.');
+        mostrar('erro', 'Sem conexão com o servidor. Escreva para contato@e4auditoriamedica.com.br ou chame no WhatsApp (11) 99811-8803.');
       })
       .then(function () {
         botao.removeAttribute('aria-busy');

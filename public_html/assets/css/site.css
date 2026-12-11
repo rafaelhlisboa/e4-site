@@ -303,3 +303,9 @@ em { font-style: italic; }
 .abertura h1 { max-width: 22ch; }
 .abertura .lide { max-width: 62ch; }
 .abertura { padding-bottom: clamp(2rem, 5vw, 3.5rem); } #exemplo { padding-top: clamp(2rem, 5vw, 3.5rem); }
+
+/* ---------- v1.8: quadro "Onde a inteligência artificial entra" na abertura ---------- */
+.folha__itens--pontos li { grid-template-columns: 6px 1fr; }
+.folha__itens--pontos li::before { content: ""; width: 6px; height: 6px; margin-top: 0.6em; background: var(--e4-preto); }
+.folha__nota { margin: 1.5rem 0 0; padding-top: 0.875rem; border-top: 1px solid var(--e4-cinza-linha); font-family: var(--sans); font-size: 0.9375rem; line-height: 1.4; max-width: none; }
+.folha__nota strong { font-weight: 600; }
