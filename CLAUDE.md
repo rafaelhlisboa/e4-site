@@ -19,11 +19,11 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 - `contato.php` recebe o formulário e envia por e-mail para `DESTINO`, com remetente `contato@e4auditoriamedica.com.br` (caixa no Titan). O SPF do domínio já autoriza o servidor. Não guarde senhas nem chaves no repositório.
 - Acessibilidade e layout: foco visível, navegação por teclado, rótulos em todos os campos, contraste da marca, página legível de 360 px até desktop.
 
-## Marca e4 (versão 1.0, de 25/11/2026)
+## Marca e4 (versão 1.1, de 11/12/2026)
 
 - Cores: preto, branco e cinzas (`--e4-preto`, `--e4-cinza-texto` #404040, `--e4-cinza-apoio` #767676, `--e4-cinza-linha` #D9D9D9, `--e4-cinza-fundo` #F2F2F2). A única cor é a hematoxilina clara (#E5E5FF), usada como fundo da seção de formação, porque o ensino é a linha colorida da marca. Não introduza outras cores sem o Rafael pedir.
 - Tipografia: Source Serif 4 para ler, Source Sans 3 para rótulos e interface; pesos 400 e 600; nenhuma outra família.
-- A assinatura da marca (`e4-assinatura-descritor-preto.svg`) fica no cabeçalho com 64 px de altura, sem cor, sombra ou efeito. No rodapé fica só o selo do tabuleiro na visão das brancas (`e4-selo-brancas-preto.svg`), a pedido do Rafael em 11/12/2026; o selo das pretas saiu do rodapé.
+- A assinatura da marca (`e4-assinatura-descritor-preto.svg`) fica no cabeçalho com 64 px de altura (136 px de largura), sem cor, sombra ou efeito. Na v1.1 o descritor "auditoria médica" passou a duas linhas (proporção 2,12:1). Os SVG e PNG ficam em cache por um ano: ao trocar um arquivo de imagem, mude o `?v=AAAAMMDD` no endereço dele em todas as páginas. No rodapé fica só o selo do tabuleiro na visão das brancas (`e4-selo-brancas-preto.svg`), a pedido do Rafael em 11/12/2026; o selo das pretas saiu do rodapé.
 - Não desenhe nem altere os logotipos: use os arquivos de `assets/img/`.
 
 ## Texto
