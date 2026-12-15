@@ -54,6 +54,9 @@ $hostSite   = strtolower(preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST'] ?? ''
 if ($origem !== '' && $hostOrigem !== $hostSite) {
     responder(false, 'Origem não autorizada.', 403);
 }
+// Navegadores sempre informam a origem num envio de formulário; robôs costumam omitir.
+// Responde "ok" para não ensinar o robô, mas nada é enviado.
+if ($origem === '') responder(true);
 
 function campo(string $nome, int $max): string {
     $v = trim((string)($_POST[$nome] ?? ''));
@@ -99,6 +102,13 @@ if (count($reg) >= LIMITE_POR_HORA) {
 $reg[] = time();
 @file_put_contents($arq, json_encode($reg), LOCK_EX);
 
+// De vez em quando, apaga contagens com mais de um dia (de outros endereços).
+if (random_int(1, 50) === 1) {
+    foreach (glob(sys_get_temp_dir() . '/e4-contato-*.json') ?: [] as $velho) {
+        if (@filemtime($velho) < time() - 86400) @unlink($velho);
+    }
+}
+
 $corpo = "Nova mensagem pelo site " . SITE . "\n\n"
        . "Nome: $nome\n"
        . "Instituição: " . ($instituicao ?: '—') . "\n"
@@ -120,6 +130,8 @@ $cabecalhos = [
 
 // Registra só o erro técnico, nunca o conteúdo da mensagem.
 function registrarErro(string $msg): void {
+    // Limita o log a cerca de 1 MB: ao passar disso, guarda a versão anterior e recomeça.
+    if (is_file(LOG_ERROS) && filesize(LOG_ERROS) > 1048576) @rename(LOG_ERROS, LOG_ERROS . '.1');
     @file_put_contents(LOG_ERROS, date('d/m/Y H:i:s') . ' ' . $msg . "\n", FILE_APPEND | LOCK_EX);
 }
 
