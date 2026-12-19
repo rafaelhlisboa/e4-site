@@ -40,7 +40,7 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 - A imagem principal de cada página (capa da coleção) carrega com `fetchpriority="high"`, nunca com `loading="lazy"`.
 - JPG e WebP também ficam em cache por um ano: ao trocar uma imagem, mude o `?v=AAAAMMDD` no endereço dela em todas as páginas.
 - `public_html/google1b68760e9b12ab84.html` é o arquivo de verificação do Google Search Console (conta Google do Rafael, propriedade https://e4auditoriamedica.com.br/, 19/12/2026). Não apague nem altere: sem ele o site perde a verificação.
-- Redes sociais entram no JSON-LD (`sameAs`) só com o endereço que o Rafael passar. Em 19/12/2026 ele pediu o Instagram dele, @dr.rafael.lisboa, ligado ao responsável técnico (nó Person).
+- Redes sociais entram no JSON-LD (`sameAs`) só com o endereço que o Rafael passar. Em 19/12/2026 ele pediu o Instagram dele, @dr.rafael.lisboa, ligado ao responsável técnico (nó Person). O perfil da empresa, @e4auditoriamedica (criado em 19/12/2026), fica no nó da e4 (ProfessionalService).
 
 ## Pendências e decisões já tomadas
 
