@@ -48,3 +48,4 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 
 - O exemplo de caso clínico foi retirado a pedido do Rafael; não recoloque sem pedido.
 - O tabuleiro da marca foi testado e retirado da abertura a pedido dele.
+- Amostra grátis do volume 1 (19/12/2026, pedido do Rafael): `amostra-gratis.html` pede nome e e-mail (área de atuação e aceite de novidades opcionais); `amostra.php` avisa contato@ pelo Titan, sem guardar dados no servidor, e leva a `amostra-obrigado.html` (noindex), que entrega o PDF em `amostra/`. O repositório é público, então o PDF também é acessível pelo GitHub; para um portão firme, o PDF teria de ir para fora de `public_html` pelo cPanel. A política de privacidade cita esse formulário: mantenha as duas em acordo.
