@@ -129,6 +129,8 @@ em { font-style: italic; }
 .abertura h1 { max-width: 18ch; margin-bottom: 1.5rem; }
 .abertura .lide { font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem); color: var(--e4-cinza-texto); max-width: 58ch; margin-bottom: 2.25rem; }
 .acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.botao .ig { flex: none; }
+.lide-materiais + .seguir { margin-top: calc(-1 * clamp(1rem, 3vw, 1.5rem)); margin-bottom: clamp(2rem, 5vw, 3rem); }
 
 /* ---------- Seções ---------- */
 .secao { padding-block: var(--secao); border-top: 1px solid var(--e4-cinza-linha); }
