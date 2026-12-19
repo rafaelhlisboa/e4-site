@@ -23,7 +23,7 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 
 - Cores: preto, branco e cinzas (`--e4-preto`, `--e4-cinza-texto` #404040, `--e4-cinza-apoio` #767676, `--e4-cinza-linha` #D9D9D9, `--e4-cinza-fundo` #F2F2F2). A única cor é a hematoxilina clara (#E5E5FF), usada como fundo da seção de formação, porque o ensino é a linha colorida da marca. Não introduza outras cores sem o Rafael pedir.
 - Tipografia: Source Serif 4 para ler, Source Sans 3 para rótulos e interface; pesos 400 e 600; nenhuma outra família.
-- A assinatura da marca (`e4-assinatura-descritor-preto.svg`) fica no cabeçalho com 64 px de altura (136 px de largura), sem cor, sombra ou efeito. Na v1.1 o descritor "auditoria médica" passou a duas linhas (proporção 2,12:1). Os SVG e PNG ficam em cache por um ano: ao trocar um arquivo de imagem, mude o `?v=AAAAMMDD` no endereço dele em todas as páginas. No rodapé fica só o selo do tabuleiro na visão das brancas (`e4-selo-brancas-preto.svg`), a pedido do Rafael em 11/12/2026; o selo das pretas saiu do rodapé.
+- A assinatura da marca (`e4-assinatura-descritor-preto.svg`) fica no cabeçalho com 64 px de altura (136 px de largura), sem cor, sombra ou efeito. Na v1.1 o descritor "auditoria médica" passou a duas linhas (proporção 2,12:1). Os SVG, PNG e JPG ficam em cache por um ano: ao trocar um arquivo de imagem, mude o `?v=AAAAMMDD` no endereço dele em todas as páginas. No rodapé fica só o selo do tabuleiro na visão das brancas (`e4-selo-brancas-preto.svg`), a pedido do Rafael em 11/12/2026; o selo das pretas saiu do rodapé.
 - Não desenhe nem altere os logotipos: use os arquivos de `assets/img/`.
 
 ## Texto
@@ -32,6 +32,14 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 - Publicidade médica (Resolução CFM 2.336/2023): o nome do responsável técnico com CRM e os RQEs aparecem no site; não prometa resultado, não use superlativos nem depoimentos de clientes.
 - Nunca prometa resultado medido por volume de glosa.
 - Não cite norma sem a referência completa em Vancouver e sem ter conferido a fonte.
+
+## SEO (revisado em 19/12/2026)
+
+- Cada página indexável tem título de até cerca de 60 caracteres e descrição de até cerca de 155, com os termos do nicho (auditoria de contas médicas, CBHPM, TUSS, glosa, pertinência), canônica, Open Graph e entrada no `sitemap.xml`. Ao mudar uma página, atualize o `lastmod` dela no sitemap.
+- Dados estruturados (JSON-LD) só com dados que estão no próprio site: na página inicial, a empresa (ProfessionalService), o responsável técnico com CRM e RQEs e o site; em Materiais técnicos, a série (BookSeries) com os volumes à venda; na Coleção, o produto com o preço e a garantia de 7 dias. Ao lançar volume novo, mudar preço ou garantia, atualize o JSON-LD junto com o texto visível.
+- A imagem principal de cada página (capa da coleção) carrega com `fetchpriority="high"`, nunca com `loading="lazy"`.
+- JPG e WebP também ficam em cache por um ano: ao trocar uma imagem, mude o `?v=AAAAMMDD` no endereço dela em todas as páginas.
+- Perfis da e4 em redes sociais só entram no JSON-LD (`sameAs`) quando o Rafael passar o endereço.
 
 ## Pendências e decisões já tomadas
 
