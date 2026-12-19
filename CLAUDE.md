@@ -44,5 +44,7 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 
 ## Pendências e decisões já tomadas
 
+- Botão "Siga a e4 no Instagram" (19/12/2026, forma A escolhida pelo Rafael entre três): botão vazado com ícone em traço, ao lado dos botões da abertura na página inicial e logo abaixo da apresentação em Materiais técnicos. Não leve para o menu nem crie faixa sem pedido.
+
 - O exemplo de caso clínico foi retirado a pedido do Rafael; não recoloque sem pedido.
 - O tabuleiro da marca foi testado e retirado da abertura a pedido dele.
