@@ -39,6 +39,7 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 - Dados estruturados (JSON-LD) só com dados que estão no próprio site: na página inicial, a empresa (ProfessionalService), o responsável técnico com CRM e RQEs e o site; em Materiais técnicos, a série (BookSeries) com os volumes à venda; na Coleção, o produto com o preço e a garantia de 7 dias. Ao lançar volume novo, mudar preço ou garantia, atualize o JSON-LD junto com o texto visível.
 - A imagem principal de cada página (capa da coleção) carrega com `fetchpriority="high"`, nunca com `loading="lazy"`.
 - JPG e WebP também ficam em cache por um ano: ao trocar uma imagem, mude o `?v=AAAAMMDD` no endereço dela em todas as páginas.
+- `public_html/google1b68760e9b12ab84.html` é o arquivo de verificação do Google Search Console (conta Google do Rafael, propriedade https://e4auditoriamedica.com.br/, 19/12/2026). Não apague nem altere: sem ele o site perde a verificação.
 - Redes sociais entram no JSON-LD (`sameAs`) só com o endereço que o Rafael passar. Em 19/12/2026 ele pediu o Instagram dele, @dr.rafael.lisboa, ligado ao responsável técnico (nó Person).
 
 ## Pendências e decisões já tomadas
