@@ -15,6 +15,7 @@ RewriteRule ^ https://e4auditoriamedica.com.br%{REQUEST_URI} [L,R=301]
 
 # A coleção deixou de ser vendida em 25/12/2026; o conteúdo da página foi para Materiais técnicos
 RewriteRule ^colecao\.html$ /materiais-tecnicos.html [L,R=301]
+RewriteRule ^guias/tavi\.html$ /guias/implante-transcateter-de-protese-valvar-aortica.html [L,R=301]
 
 ErrorDocument 404 /404.html
 Options -Indexes
