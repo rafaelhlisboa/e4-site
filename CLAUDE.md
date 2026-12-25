@@ -47,6 +47,8 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 - Botão "Siga a e4 no Instagram" (19/12/2026, forma A escolhida pelo Rafael entre três): botão vazado com ícone em traço, ao lado dos botões da abertura na página inicial e logo abaixo da apresentação em Materiais técnicos. Não leve para o menu nem crie faixa sem pedido.
 
 - Venda só por volume (25/12/2026, pedido do Rafael): os volumes 1 a 20 são vendidos separadamente, a R$ 67,99 cada, e a coleção não é mais vendida. A página `colecao.html` saiu do ar e redireciona para Materiais técnicos, que recebeu o texto dela. Não recoloque a coleção sem pedido.
+
+- Links de compra dos volumes 1 a 20 (25/12/2026, escolha do Rafael): `https://pay.hotmart.com/CÓDIGO?checkoutMode=10`, no botão e no JSON-LD. Só esse endereço abre a página de pagamento com as três ofertas adicionais de R$ 47,99; o link simples e o `go.hotmart.com` abrem a página sem elas. O volume 0 não tem oferta adicional e segue com `go.hotmart.com`.
 - Volume 0, Princípios (25/12/2026, pedido do Rafael): fica antes do volume 1 na estante, a R$ 124,99, com descrição própria. Não tem o Extra do 8º dia; por isso a seção da entrega fala só dos volumes 1 a 20.
 
 - O exemplo de caso clínico foi retirado a pedido do Rafael; não recoloque sem pedido.
