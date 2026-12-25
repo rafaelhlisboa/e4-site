@@ -36,8 +36,8 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 ## SEO (revisado em 19/12/2026)
 
 - Cada página indexável tem título de até cerca de 60 caracteres e descrição de até cerca de 155, com os termos do nicho (auditoria de contas médicas, CBHPM, TUSS, glosa, pertinência), canônica, Open Graph e entrada no `sitemap.xml`. Ao mudar uma página, atualize o `lastmod` dela no sitemap.
-- Dados estruturados (JSON-LD) só com dados que estão no próprio site: na página inicial, a empresa (ProfessionalService), o responsável técnico com CRM e RQEs e o site; em Materiais técnicos, a série (BookSeries) com os volumes à venda; na Coleção, o produto com o preço e a garantia de 7 dias. Ao lançar volume novo, mudar preço ou garantia, atualize o JSON-LD junto com o texto visível.
-- A imagem principal de cada página (capa da coleção) carrega com `fetchpriority="high"`, nunca com `loading="lazy"`.
+- Dados estruturados (JSON-LD) só com dados que estão no próprio site: na página inicial, a empresa (ProfessionalService), o responsável técnico com CRM e RQEs e o site; em Materiais técnicos, a série (BookSeries) com os vinte volumes à venda, cada um com o preço e a garantia de 7 dias. Ao lançar volume novo, mudar preço ou garantia, atualize o JSON-LD junto com o texto visível.
+- A imagem principal de cada página (em Materiais técnicos, a capa do volume 1) carrega com `fetchpriority="high"`, nunca com `loading="lazy"`.
 - JPG e WebP também ficam em cache por um ano: ao trocar uma imagem, mude o `?v=AAAAMMDD` no endereço dela em todas as páginas.
 - `public_html/google1b68760e9b12ab84.html` é o arquivo de verificação do Google Search Console (conta Google do Rafael, propriedade https://e4auditoriamedica.com.br/, 19/12/2026). Não apague nem altere: sem ele o site perde a verificação.
 - Redes sociais entram no JSON-LD (`sameAs`) só com o endereço que o Rafael passar. Em 19/12/2026 ele pediu o Instagram dele, @dr.rafael.lisboa, ligado ao responsável técnico (nó Person). O perfil da empresa, @e4auditoriamedica (criado em 19/12/2026), fica no nó da e4 (ProfessionalService).
@@ -45,6 +45,8 @@ Site institucional de https://e4auditoriamedica.com.br. Dono: Rafael Horácio Li
 ## Pendências e decisões já tomadas
 
 - Botão "Siga a e4 no Instagram" (19/12/2026, forma A escolhida pelo Rafael entre três): botão vazado com ícone em traço, ao lado dos botões da abertura na página inicial e logo abaixo da apresentação em Materiais técnicos. Não leve para o menu nem crie faixa sem pedido.
+
+- Venda só por volume (25/12/2026, pedido do Rafael): os volumes 1 a 20 são vendidos separadamente, a R$ 67,99 cada, e a coleção não é mais vendida. A página `colecao.html` saiu do ar e redireciona para Materiais técnicos, que recebeu o texto dela. Não recoloque a coleção sem pedido.
 
 - O exemplo de caso clínico foi retirado a pedido do Rafael; não recoloque sem pedido.
 - O tabuleiro da marca foi testado e retirado da abertura a pedido dele.

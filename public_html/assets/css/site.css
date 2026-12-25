@@ -327,22 +327,8 @@ a.volume:hover .volume__titulo { text-decoration: underline; }
 a.volume:focus-visible { outline-offset: 4px; }
 .volume__num { font-size: 0.8125rem; color: var(--e4-cinza-texto); }
 .volume__titulo { font-weight: 600; font-size: 1rem; line-height: 1.3; }
-.volume--embreve img { opacity: 0.55; }
-.volume__aviso { font-size: 0.8125rem; font-weight: 600; color: var(--e4-cinza-texto); }
+.volume__preco { font-size: 0.8125rem; font-weight: 600; color: var(--e4-cinza-texto); }
 .nota-materiais { margin-top: clamp(2rem, 5vw, 3rem); font-family: var(--sans); font-size: 0.9375rem; color: var(--e4-cinza-texto); }
 .topo .marca { flex: none; }
 @media (max-width: 24rem) { .nav { gap: 0.75rem; } .nav a:not(.botao) { text-align: center; line-height: 1.2; } }
-/* Coleção: bloco largo acima da estante */
-.colecao { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2.5rem); align-items: center;
-  border: 1px solid var(--e4-preto); padding: clamp(1rem, 2.5vw, 1.5rem); text-decoration: none; color: var(--e4-preto);
-  margin-bottom: clamp(2.5rem, 6vw, 4rem); box-shadow: 10px 10px 0 var(--e4-cinza-fundo); transition: box-shadow .15s ease; }
-@media (max-width: 48rem) { .colecao { grid-template-columns: minmax(0, 1fr); } }
-.colecao img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.colecao:hover { box-shadow: 10px 10px 0 var(--e4-cinza-linha); }
-.colecao__texto { display: flex; flex-direction: column; gap: 0.75rem; }
-.colecao__titulo { font-family: var(--serif); font-weight: 600; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem); line-height: 1.2; }
-.colecao__desc { font-size: 1rem; color: var(--e4-cinza-texto); }
-.colecao__acao { align-self: flex-start; font-family: var(--sans); font-weight: 600; font-size: 1rem; padding: 0.75rem 1.125rem;
-  background: var(--e4-preto); color: var(--e4-branco); border: 2px solid var(--e4-preto); }
-.colecao:hover .colecao__acao { background: var(--e4-branco); color: var(--e4-preto); }
 .texto .titulo-volumes { margin: 0 0 1.25rem; font-size: 1.375rem; }
