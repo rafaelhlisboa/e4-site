@@ -9,7 +9,6 @@ require __DIR__ . '/amostra-chave.php';
 
 const NOME_PDF = 'como-auditar-uma-conta-medica-apendicectomia-amostra-e4.pdf';
 $pdf = dirname(__DIR__) . '/e4-privado/' . NOME_PDF;
-if (!is_file($pdf)) $pdf = __DIR__ . '/amostra/' . NOME_PDF;   // transição, até a cópia privada existir
 
 header('X-Robots-Tag: noindex');
 header('Cache-Control: private, no-store');
