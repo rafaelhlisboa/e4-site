@@ -17,6 +17,10 @@ RewriteRule ^ https://e4auditoriamedica.com.br%{REQUEST_URI} [L,R=301]
 RewriteRule ^colecao\.html$ /materiais-tecnicos.html [L,R=301]
 RewriteRule ^guias/tavi\.html$ /guias/implante-transcateter-de-protese-valvar-aortica.html [L,R=301]
 
+# O PDF da amostra só sai por amostra-baixar.php, depois do formulário (26/12/2026)
+RewriteRule ^amostra(/.*)?$ /amostra-gratis.html? [L,R=302]
+RewriteRule ^amostra-obrigado\.html$ /amostra-gratis.html? [L,R=302]
+
 ErrorDocument 404 /404.html
 Options -Indexes
 AddDefaultCharset utf-8

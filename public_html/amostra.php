@@ -2,16 +2,17 @@
 /**
  * e4 auditoria médica — formulário da amostra grátis (volume 1).
  * Recebe nome e e-mail, avisa a caixa contato@ no Titan com os dados de quem pediu
- * e leva a pessoa à página de download. Não grava os dados no servidor.
+ * e leva a pessoa à página de download com um passe assinado, válido por uma hora.
+ * Não grava os dados no servidor.
  * Usa a mesma configuração de envio do contato.php (arquivo SMTP_CONFIG fora de public_html).
  */
 declare(strict_types=1);
+require __DIR__ . '/amostra-chave.php';
 
 const DESTINO   = 'contato@e4auditoriamedica.com.br';
 const REMETENTE = 'contato@e4auditoriamedica.com.br';
 const SITE      = 'e4auditoriamedica.com.br';
 const LIMITE_POR_HORA = 10;   // pedidos por endereço IP por hora
-const DOWNLOAD  = '/amostra-obrigado.html';
 define('SMTP_CONFIG', dirname(__DIR__) . '/e4-smtp.php');
 define('LOG_ERROS',   dirname(__DIR__) . '/e4-contato-erros.log');
 
@@ -21,6 +22,12 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 function ir(string $destino, int $codigo = 303): never {
     header('Location: ' . $destino, true, $codigo);
     exit;
+}
+
+function entregar(): never {
+    $passe = emitirPasse();
+    if ($passe === '') registrarErro('amostra: não foi possível criar a chave do passe');
+    ir($passe === '' ? '/erro-envio.html' : '/amostra-baixar.php?t=' . $passe);
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ir('/amostra-gratis.html');
@@ -37,8 +44,8 @@ function campo(string $nome, int $max): string {
     return trim(str_replace(["\n", "\r", "%0a", "%0d"], ' ', mb_substr($v, 0, $max)));
 }
 
-// Armadilha contra robôs: campo oculto preenchido. Segue como se tivesse dado certo.
-if (campo('site', 200) !== '') ir(DOWNLOAD);
+// Armadilha contra robôs: campo oculto preenchido. Volta ao formulário, sem passe.
+if (campo('site', 200) !== '') ir('/amostra-gratis.html');
 
 $nome      = campo('nome', 120);
 $email     = campo('email', 160);
@@ -58,7 +65,7 @@ $ip  = $_SERVER['REMOTE_ADDR'] ?? '0';
 $arq = sys_get_temp_dir() . '/e4-amostra-' . hash('sha256', $ip . SITE) . '.json';
 $reg = is_file($arq) ? (json_decode((string)file_get_contents($arq), true) ?: []) : [];
 $reg = array_values(array_filter($reg, fn($x) => is_int($x) && $x > time() - 3600));
-if (count($reg) >= LIMITE_POR_HORA) ir(DOWNLOAD);
+if (count($reg) >= LIMITE_POR_HORA) entregar();
 $reg[] = time();
 @file_put_contents($arq, json_encode($reg), LOCK_EX);
 
@@ -139,4 +146,4 @@ if (is_file(SMTP_CONFIG)) {
 if (!$enviado) registrarErro('amostra: aviso do pedido não foi enviado');
 
 // A pessoa recebe o download mesmo que o aviso falhe.
-ir(DOWNLOAD);
+entregar();
